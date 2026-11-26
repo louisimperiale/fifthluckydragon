@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#101010">
+<title>Fifth Lucky Dragon | Electronic Press Kit</title>
+
+<style>
+:root {
+  --bg: #101010;
+  --panel: #191919;
+  --text: #f1ede4;
+  --muted: #b5b0a8;
+  --accent: #e56b59;
+  --border: #363636;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+}
+a { color: inherit; }
+a:hover { color: var(--accent); }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 24px 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+h1, h2, h3 {
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+h1 {
+  font-size: clamp(42px, 8vw, 104px);
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+h3 { font-size: 18px; }
+p { color: var(--muted); }
+.hero { padding: 35px 0 55px; }
+.hero-photo {
+  margin-top: 28px;
+  border: 1px solid var(--border);
+}
+.hero-photo img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.subtitle {
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.location {
+  color: var(--muted);
+  font-size: 14px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #101010;
+}
+.button:hover {
+  border-color: var(--accent);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stat {
+  padding: 30px 15px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -2px;
+  line-height: 1.2;
+}
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+section {
+  padding: 65px 0;
+  border-bottom: 1px solid var(--border);
+}
+.featured-videos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.secondary-videos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--border);
+}
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-title {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+.video-link {
+  font-size: 11px;
+  color: var(--muted);
+}
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: start;
+  gap: 40px;
+}
+.bio-grid p:first-child { margin-top: 0; }
+.ffo {
+  border-left: 3px solid var(--accent);
+  padding: 5px 20px;
+  margin-top: 28px;
+}
+.ffo p { margin: 5px 0; }
+.show-photo { margin: 28px 0; }
+.show-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.year {
+  color: var(--accent);
+  font-size: 13px;
+}
+.show-location {
+  color: var(--muted);
+  font-size: 14px;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.detail {
+  padding: 20px;
+  background: var(--panel);
+}
+.detail span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.detail strong {
+  display: block;
+  margin-top: 6px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.gallery img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.assets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.asset img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.asset a {
+  display: block;
+  padding: 10px 0;
+  font-size: 13px;
+}
+.credit {
+  font-size: 11px;
+  color: var(--muted);
+}
+.booking {
+  text-align: center;
+  padding: 80px 0;
+}
+.booking-email {
+  font-size: clamp(16px, 3.5vw, 32px);
+  overflow-wrap: anywhere;
+}
+footer {
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .featured-videos,
+  .secondary-videos,
+  .bio-grid { grid-template-columns: 1fr; }
+  .assets { grid-template-columns: repeat(2, 1fr); }
+  .show-row {
+    grid-template-columns: 48px 1fr;
+    gap: 5px 12px;
+  }
+  .show-location { grid-column: 2; }
+  section { padding: 42px 0; }
+  .detail { padding: 14px; }
+  .hero { padding-top: 15px; }
+}
+@media print {
+  body { background: white; color: black; }
+  p, .subtitle, .location, .credit,
+  .show-location, .stat span, .detail span {
+    color: #444;
+  }
+  .video, .topbar, .buttons { display: none; }
+  .detail { background: white; }
+  section { break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header class="topbar">
+  <span>Electronic Press Kit</span>
+  <a href="mailto:louis@fifthluckydragon.com">
+    Booking Inquiries
+  </a>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Independent Artist</div>
+  <h1>Fifth Lucky Dragon</h1>
+  <div class="subtitle">
+    Indie Alternative / Electro-Pop / Alternative Rock
+  </div>
+  <div class="location">Indianapolis, Indiana, USA</div>
+
+  <div class="buttons">
+    <a class="button primary" href="#live">Watch Live</a>
+    <a class="button"
+       href="https://open.spotify.com/artist/0q7CLKIS4veqJEfjO90pYg"
+       target="_blank" rel="noopener">Listen</a>
+    <a class="button" href="#booking">Book the Band</a>
+  </div>
+
+  <div class="hero-photo">
+    <img src="images/band-portrait.jpg"
+         alt="Fifth Lucky Dragon three-piece band portrait">
+  </div>
+  <div class="credit">Photography: itsjusthalo</div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong>1.6M+</strong>
+    <span>Lifetime Music Streams</span>
+  </div>
+  <div class="stat">
+    <strong>13K+</strong>
+    <span>Combined Social Followers</span>
+  </div>
+  <div class="stat">
+    <strong>600K+</strong>
+    <span>TikTok Likes</span>
+  </div>
+  <div class="stat">
+    <strong>350K+</strong>
+    <span>YouTube Views</span>
+  </div>
+</div>
+
+<section id="live">
+  <div class="eyebrow">01 / Watch</div>
+  <h2>Live Performance</h2>
+  <p>Selected performances showcasing the energy and range
+     of the Fifth Lucky Dragon live experience.</p>
+
+  <div class="featured-videos">
+    <div>
+      <div class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/AcHD-Nu2LJs"
+          title="Only as Good - Live"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-title">Only as Good</div>
+      <a class="video-link"
+         href="https://youtu.be/AcHD-Nu2LJs">Watch on YouTube</a>
+    </div>
+
+    <div>
+      <div class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/75gYposbWjM"
+          title="Waste Your Time - Live"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-title">Waste Your Time</div>
+      <a class="video-link"
+         href="https://youtu.be/75gYposbWjM">Watch on YouTube</a>
+    </div>
+  </div>
+
+  <div class="secondary-videos">
+    <div>
+      <div class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/XgZvKB-w0c8"
+          title="I Keep Seeing People - Live"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-title">
+        I Keep Seeing People I Don't Want To See (In My Dreams)
+      </div>
+      <a class="video-link"
+         href="https://youtu.be/XgZvKB-w0c8">Watch on YouTube</a>
+    </div>
+
+    <div>
+      <div class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/JotWQWzAqc8"
+          title="Mango - Live"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-title">Mango</div>
+      <a class="video-link"
+         href="https://youtu.be/JotWQWzAqc8">Watch on YouTube</a>
+    </div>
+
+    <div>
+      <div class="video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/GuGr0JBoZRE"
+          title="Headless Barbies - Live"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-title">Headless Barbies</div>
+      <a class="video-link"
+         href="https://youtu.be/GuGr0JBoZRE">Watch on YouTube</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="eyebrow">02 / About</div>
+  <h2>Biography</h2>
+
+  <div class="bio-grid">
+    <img src="images/artist-portrait.jpg"
+         alt="Fifth Lucky Dragon promotional artist portrait"
+         loading="lazy">
+
+    <div>
+      <p>Fifth Lucky Dragon is an independent alternative
+      music project from Indianapolis, Indiana, blending
+      infectious indie-pop melodies, experimental electronic
+      production and alternative rock.</p>
+
+      <p>Led by songwriter and producer Louis Imperiale,
+      Fifth Lucky Dragon brings its studio productions to
+      life through an energetic three-piece live show
+      combining live instrumentation and electronic elements.</p>
+
+      <p>With over 1.6 million streams across Spotify and
+      Apple Music, more than 13,000 combined social media
+      followers and two singles collectively surpassing one
+      million Spotify streams, Fifth Lucky Dragon has
+      cultivated an audience well beyond its Midwest roots.</p>
+
+      <p>The project has performed at festivals, headline
+      shows and support slots across Indiana, California
+      and Colorado, including appearances at HI-FI,
+      Hoosier Dome, Hotel Ziggy and Rugby Rocks Festival.</p>
+
+      <div class="ffo">
+        <div class="eyebrow">For Fans Of</div>
+        <p>Twenty One Pilots &middot; half&bull;alive
+        &middot; almost monday &middot; The 1975</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="performances">
+  <div class="eyebrow">03 / Experience</div>
+  <h2>Selected Performances</h2>
+
+  <div class="show-photo">
+    <img src="images/live-stage.jpg"
+         alt="Fifth Lucky Dragon performing in front of an audience"
+         loading="lazy">
+  </div>
+
+  <div class="show-row">
+    <span class="year">2026</span>
+    <strong>Hoosier Dome — Headline</strong>
+    <span class="show-location">Indianapolis, IN</span>
+  </div>
+  <div class="show-row">
+    <span class="year">2026</span>
+    <strong>FeverDream Festival</strong>
+    <span class="show-location">Noblesville, IN</span>
+  </div>
+  <div class="show-row">
+    <span class="year">2026</span>
+    <strong>Rugby Rocks Festival</strong>
+    <span class="show-location">Aguilar, CO</span>
+  </div>
+  <div class="show-row">
+    <span class="year">2025</span>
+    <strong>Bar Lubitsch</strong>
+    <span class="show-location">Los Angeles, CA</span>
+  </div>
+  <div class="show-row">
+    <span class="year">2025</span>
+    <strong>Hotel Ziggy</strong>
+    <span class="show-location">Los Angeles, CA</span>
+  </div>
+  <div class="show-row">
+    <span class="year">2025</span>
+    <strong>HI-FI</strong>
+    <span class="show-location">Indianapolis, IN</span>
+  </div>
+  <div class="show-row">
+    <span class="year">2024</span>
+    <strong>Garfield Park Arts Indy Festival</strong>
+    <span class="show-location">Indianapolis, IN</span>
+  </div>
+  <div class="show-row">
+    <span class="year">2024</span>
+    <strong>HI-FI — Supporting Stay Outside,
+    alongside Meowboys</strong>
+    <span class="show-location">Indianapolis, IN</span>
+  </div>
+</section>
+
+<section id="music">
+  <div class="eyebrow">04 / Listen &amp; Connect</div>
+  <h2>Music &amp; Socials</h2>
+
+  <p>Over 600,000 Spotify streams on
+  &ldquo;I Keep Seeing People I Don't Want To See
+  (In My Dreams)&rdquo; and over 400,000 on
+  &ldquo;White Lies &amp; Purple Elephants.&rdquo;</p>
+
+  <iframe
+    style="border-radius:12px; border:0; width:100%;"
+    src="https://open.spotify.com/embed/artist/0q7CLKIS4veqJEfjO90pYg?theme=0"
+    height="352"
+    title="Fifth Lucky Dragon on Spotify"
+    loading="lazy"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+
+  <div class="buttons">
+    <a class="button"
+       href="https://open.spotify.com/artist/0q7CLKIS4veqJEfjO90pYg"
+       target="_blank" rel="noopener">Spotify</a>
+    <a class="button"
+       href="https://www.instagram.com/fifthluckydragon/"
+       target="_blank" rel="noopener">Instagram</a>
+    <a class="button"
+       href="https://www.tiktok.com/@fifthluckydragon"
+       target="_blank" rel="noopener">TikTok</a>
+    <a class="button"
+       href="https://fifthluckydragon.com/"
+       target="_blank" rel="noopener">Website</a>
+  </div>
+</section>
+
+<section id="technical">
+  <div class="eyebrow">05 / Production</div>
+  <h2>The Live Show</h2>
+
+  <div class="gallery" style="margin-bottom:28px">
+    <img src="images/live-band.jpg"
+         alt="Fifth Lucky Dragon live band"
+         loading="lazy">
+    <img src="images/live-vocals.jpg"
+         alt="Live vocal performance"
+         loading="lazy">
+  </div>
+
+  <div class="details">
+    <div class="detail">
+      <span>Home Base</span>
+      <strong>Indianapolis, IN</strong>
+    </div>
+    <div class="detail">
+      <span>Live Format</span>
+      <strong>Three-piece band</strong>
+    </div>
+    <div class="detail">
+      <span>Set Lengths</span>
+      <strong>30–60 minutes</strong>
+    </div>
+    <div class="detail">
+      <span>Monitoring</span>
+      <strong>Self-contained in-ear monitoring</strong>
+    </div>
+    <div class="detail">
+      <span>Production</span>
+      <strong>Live instrumentation &amp; electronic playback</strong>
+    </div>
+    <div class="detail">
+      <span>Availability</span>
+      <strong>Nationwide</strong>
+    </div>
+    <div class="detail">
+      <span>Booking</span>
+      <strong>Festivals, support &amp; headline shows</strong>
+    </div>
+    <div class="detail">
+      <span>Technical Rider</span>
+      <strong>Available upon request</strong>
+    </div>
+  </div>
+</section>
+
+<section id="press">
+  <div class="eyebrow">06 / Downloads</div>
+  <h2>Press Assets</h2>
+  <p>Promotional photography for booking, event announcements
+     and editorial use.</p>
+
+  <div class="assets">
+    <div class="asset">
+      <img src="images/band-portrait.jpg"
+           alt="Band portrait" loading="lazy">
+      <a href="images/band-portrait.jpg" download>
+        Download Band Portrait &darr;
+      </a>
+    </div>
+    <div class="asset">
+      <img src="images/artist-portrait.jpg"
+           alt="Artist portrait" loading="lazy">
+      <a href="images/artist-portrait.jpg" download>
+        Download Artist Portrait &darr;
+      </a>
+    </div>
+    <div class="asset">
+      <img src="images/live-stage.jpg"
+           alt="Live stage photography" loading="lazy">
+      <a href="images/live-stage.jpg" download>
+        Download Stage Photo &darr;
+      </a>
+    </div>
+    <div class="asset">
+      <img src="images/live-band.jpg"
+           alt="Live band photography" loading="lazy">
+      <a href="images/live-band.jpg" download>
+        Download Live Band Photo &darr;
+      </a>
+    </div>
+    <div class="asset">
+      <img src="images/live-vocals.jpg"
+           alt="Live vocal photography" loading="lazy">
+      <a href="images/live-vocals.jpg" download>
+        Download Live Portrait &darr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="booking">
+  <div class="eyebrow">07 / Contact</div>
+  <h2>Let's Play a Show.</h2>
+  <p>Available for festivals, support opportunities
+     and headline performances.</p>
+
+  <a class="booking-email"
+     href="mailto:louis@fifthluckydragon.com">
+     louis@fifthluckydragon.com
+  </a>
+
+  <div class="buttons" style="justify-content:center">
+    <a class="button primary"
+       href="mailto:louis@fifthluckydragon.com">
+       Booking Inquiries
+    </a>
+  </div>
+</section>
+
+<footer>
+  FIFTH LUCKY DRAGON &copy;
+  <span id="year"></span>
+  &nbsp; / &nbsp; INDEPENDENT MUSIC
+  &nbsp; / &nbsp; INDIANAPOLIS, IN
+</footer>
+
+</main>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+</body>
+</html>
